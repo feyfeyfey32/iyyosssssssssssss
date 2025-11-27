@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pesan • Feroz Food Store</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff8f1 0%, #fbeee3 100%);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* =============================
+       HEADER (TIDAK DIUBAH)
+    ============================= */
+    header {
+      width: 100%;
+      padding: 25px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .brand-title {
+      font-size: 34px;
+      font-weight: 700;
+      color: #d35400;
+      margin-bottom: 12px;
+    }
+
+    nav {
+      display: flex;
+      gap: 35px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #d35400;
+      transform: translateY(-2px);
+    }
+
+    /* =============================
+       HERO
+    ============================= */
+    .hero {
+      height: 55vh;
+      padding-top: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: url('food-bg.jpg') center/cover;
+      position: relative;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
+    }
+
+    .hero h1,
+    .hero p {
+      position: relative;
+      z-index: 2;
+      color: white;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =============================
+       BUTTON PEMESANAN
+    ============================= */
+    .btn-open {
+      display: block;
+      width: 220px;
+      margin: 30px auto 40px; /* 🔥 Tombol turun lebih ke bawah */
+      padding: 15px;
+      text-align: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #d35400, #e66b10);
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 18px rgba(211,84,0,0.4);
+}
+
+
+    .btn-open:hover {
+      background: linear-gradient(135deg, #b84300, #cc5f0d);
+      transform: translateY(-2px);
+    }
+
+    /* =============================
+       MODAL POPUP
+    ============================= */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 600px;
+      background: white;
+      padding: 35px;
+      border-radius: 22px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .modal-content h2 {
+      color: #d35400;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .modal-content label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: 600;
+    }
+
+    .modal-content input,
+    .modal-content select,
+    .modal-content textarea {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid #ddd;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .modal-content input:focus,
+    .modal-content select:focus,
+    .modal-content textarea:focus {
+      border-color: #d35400;
+      background: #fff8f4;
+    }
+
+    .close-btn {
+      background: #ccc;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 48%;
+      float: right;
+      font-weight: 600;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #d35400, #e66b10);
+      color: white;
+      width: 48%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+      float: left;
+      font-weight: 700;
+    }
+
+    footer {
+      clear: both;
+      text-align: center;
+      padding: 25px;
+      margin-top: 60px;
+      background: #f2f2f2;
+    }
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="brand-title">Feroz Food Store</div>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="menu.html">Menu</a>
+    <a href="pemesanan.html" class="active">Pesan</a>
+    <a href="toko.html" >Cabang</a>
+    <a href="kontak.html">Kontak</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Pesan Makanan</h1>
+  <p>Klik tombol di bawah untuk memulai Pesan.</p>
+</section>
+
+<!-- Tombol buka popup -->
+<button class="btn-open" onclick="openModal()">Pesan Sekarang</button>
+
+<!-- =============================
+     MODAL POPUP
+============================= -->
+<div class="modal" id="orderModal">
+  <div class="modal-content">
+    <h2>Formulir Pesan</h2>
+
+    <label>Nama Lengkap</label>
+    <input type="text" placeholder="Masukkan nama Anda">
+
+    <label>Nomor WhatsApp</label>
+    <input type="text" placeholder="0812-xxxx-xxxx">
+
+    <label>Pilih Menu</label>
+    <select>
+      <option value="">-- Pilih makanan --</option>
+      <option>Mie Goreng Spesial</option>
+      <option>Mie Ayam Jumbo</option>
+      <option>Ayam Geprek Level</option>
+      <option>Sate Ayam</option>
+      <option>Nasi Ayam Sambal Matah</option>
+      <option>Jus Alpukat Cokelat</option>
+      <option>Es Teh Lemon Segar</option>
+      <option>Roti Bakar Cokelat Keju</option>
+      <option>Spaghetti Bolognese</option>
+      <option>Soto Ayam Bening</option>
+      <option>Bakso Kuah Spesial</option>
+      <option>NaSI Goreng Hitam</option>
+    </select>
+
+    <label>Jumlah</label>
+    <input type="number" min="1" value="1">
+
+    <label>Catatan Tambahan</label>
+    <textarea rows="4" placeholder="Contoh: Pedas sedang, tanpa bawang"></textarea>
+
+    <button class="btn-submit">Kirim</button>
+    <button class="close-btn" onclick="closeModal()">Batal</button>
+  </div>
+</div>
+
+<footer>© 2025 Feroz Food Store  Made with CHATGPT</footer>
+
+<script>
+  function openModal() {
+    document.getElementById("orderModal").style.display = "flex";
+  }
+  function closeModal() {
+    document.getElementById("orderModal").style.display = "none";
+  }
+</script>
+
+</body>
+</html>

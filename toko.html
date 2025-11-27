@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cabang Toko • Feroz Food Store</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff8f3 0%, #f7ede4 100%);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      padding: 25px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 3px 22px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .brand-title {
+      font-size: 34px;
+      font-weight: 700;
+      color: #d35400;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    nav {
+      display: flex;
+      gap: 35px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #d35400;
+      transform: translateY(-2px);
+    }
+
+    /* HERO */
+    .hero {
+      height: 55vh;
+      padding-top: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: url('food-bg.jpg') center/cover;
+      position: relative;
+      border-bottom-left-radius: 45px;
+      border-bottom-right-radius: 45px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(3px);
+    }
+
+    .hero h1 {
+      position: relative;
+      color: white;
+      z-index: 2;
+      font-size: 50px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .hero p {
+      position: relative;
+      color: white;
+      opacity: 0.9;
+      font-size: 18px;
+      max-width: 650px;
+      z-index: 2;
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARD CABANG */
+    .branch-container {
+      width: 90%;
+      max-width: 800px;
+      margin: -60px auto 40px;
+    }
+
+    .branch-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+      margin-bottom: 25px;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .branch-card h2 {
+      color: #d35400;
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .branch-card p {
+      font-size: 15px;
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #555;
+    }
+
+    .icon {
+      font-size: 20px;
+      color: #d35400;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #f2f2f2;
+      font-size: 14px;
+      color: #555;
+      border-top: 1px solid #ddd;
+      margin-top: 40px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand-title">Feroz Food Store</div>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="menu.html">Menu</a>
+    <a href="pemesanan.html">Pesan</a>
+    <a href="toko.html" class="active">Cabang</a>
+    <a href="kontak.html">Kontak</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Cabang Resmi Kami</h1>
+  <p>Kami terus berkembang! Berikut daftar cabang Feroz Food Store yang dapat Anda kunjungi.</p>
+</section>
+
+<div class="branch-container">
+
+  <!-- CABANG 1 -->
+  <div class="branch-card">
+    <h2>Cabang Utama – Jawa Tengah</h2>
+    <p><span class="icon">📍</span> Jl. Kenangan No. 12, Jawa Tengah</p>
+    <p><span class="icon">📱</span> 0812-1111-2222</p>
+    <p><span class="icon">⏰</span> 09.00 – 22.00 WIB</p>
+  </div>
+
+  <!-- CABANG 2 -->
+  <div class="branch-card">
+    <h2>Cabang Jakarta</h2>
+    <p><span class="icon">📍</span> Jl. Melati Raya No. 45, Jakarta Selatan</p>
+    <p><span class="icon">📱</span> 0812-3333-4444</p>
+    <p><span class="icon">⏰</span> 10.00 – 22.00 WIB</p>
+  </div>
+
+  <!-- CABANG 3 -->
+  <div class="branch-card">
+    <h2>Cabang Surabaya</h2>
+    <p><span class="icon">📍</span> Jl. Pahlawan No. 88, Surabaya</p>
+    <p><span class="icon">📱</span> 0812-5555-6666</p>
+    <p><span class="icon">⏰</span> 09.00 – 23.00 WIB</p>
+  </div>
+
+</div>
+
+<footer>© 2025 Feroz Food Store  Made with CHATGPT</footer>
+
+</body>
+</html>

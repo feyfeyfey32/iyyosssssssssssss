@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beranda • Feroz Food Store</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff8f1 0%, #fbeee3 100%);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      padding: 25px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .brand-title {
+      font-size: 34px;
+      font-weight: 700;
+      color: #d35400;
+      margin-bottom: 12px;
+    }
+
+    nav {
+      display: flex;
+      gap: 35px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #d35400;
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      height: 70vh;
+      padding-top: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: url('food-bg.jpg') center/cover;
+      position: relative;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
+    }
+
+    .hero h1,
+    .hero p {
+      position: relative;
+      z-index: 2;
+      color: white;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section {
+      padding: 80px 60px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 32px;
+      color: #d35400;
+      margin-bottom: 20px;
+    }
+
+    .section p {
+      width: 80%;
+      margin: auto;
+      font-size: 18px;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .menu-preview {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .menu-item {
+      width: 250px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 18px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      transition: 0.3s;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-6px);
+    }
+
+    .menu-item img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+
+    .menu-item h3 {
+      color: #d35400;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      margin-top: 60px;
+      background: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand-title">Feroz Food Store</div>
+  <nav>
+    <a href="index.html" class="active">Beranda</a>
+    <a href="menu.html">Menu</a>
+    <a href="pemesanan.html">Pesan</a>
+    <a href="toko.html" >Cabang</a>
+    <a href="kontak.html">Kontak</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Selamat Datang di Feroz Food Store</h1>
+  <p>Rasakan hidangan lezat dengan kualitas terbaik setiap hari.</p>
+</section>
+
+<section class="section">
+  <h2>Makanan Favorit Kami</h2>
+  <p>Pilihan menu terbaik yang paling banyak dipesan oleh pelanggan setia kami. Coba sekarang!</p>
+
+  <div class="menu-preview">
+    <div class="menu-item">
+      <img src="8.jpg" alt="Nasi Goreng">
+      <h3>Mie Goreng Spesial</h3>
+      <p>Rp 15.000</p>
+    </div>
+
+    <div class="menu-item">
+      <img src="14.png" alt="Mie Ayam">
+      <h3>Mie Ayam Jumbo</h3>
+      <p>Rp 13.000</p>
+    </div>
+
+    <div class="menu-item">
+      <img src="9.jpg" alt="Ayam Geprek">
+      <h3>Ayam Geprek Pedas</h3>
+      <p>Rp 12.000</p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Feroz Food Store  Made with CHATGPT</footer>
+
+</body>
+</html>

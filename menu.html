@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu • Feroz Food Store</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff8f3 0%, #f7ede4 100%);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* =============================
+       HEADER (TIDAK DIUBAH)
+    ============================= */
+    header {
+      width: 100%;
+      padding: 25px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 3px 22px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .brand-title {
+      font-size: 34px;
+      font-weight: 700;
+      color: #d35400;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    nav {
+      display: flex;
+      gap: 35px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #d35400;
+      transform: translateY(-2px);
+    }
+
+    /* =============================
+       HERO – MENU
+    ============================= */
+    .hero {
+      height: 45vh;
+      padding-top: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: url('food-bg.jpg') center/cover;
+      position: relative;
+      border-bottom-left-radius: 45px;
+      border-bottom-right-radius: 45px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .hero h1,
+    .hero p {
+      position: relative;
+      color: white;
+      z-index: 2;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .hero h1 {
+      font-size: 45px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      opacity: 0.95;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =============================
+       MENU GRID
+    ============================= */
+    .menu-section {
+      padding: 70px 60px;
+    }
+
+    .menu-title {
+      font-size: 34px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 50px;
+      color: #d35400;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+      transition: 0.3s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .menu-info {
+      padding: 20px;
+    }
+
+    .menu-info h3 {
+      font-size: 20px;
+      color: #d35400;
+      margin-bottom: 8px;
+    }
+
+    .menu-info p {
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .price {
+      font-weight: 700;
+      color: #333;
+      font-size: 17px;
+      margin-top: 8px;
+    }
+
+    /* =============================
+       FOOTER
+    ============================= */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #f2f2f2;
+      font-size: 14px;
+      color: #555;
+      margin-top: 40px;
+      border-top: 1px solid #ddd;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVIGASI (TIDAK DIUBAH) -->
+<header>
+  <div class="brand-title">Feroz Food Store</div>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="menu.html" class="active">Menu</a>
+    <a href="pemesanan.html">Pesan</a>
+    <a href="toko.html" >Cabang</a>
+    <a href="kontak.html">Kontak</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Menu Makanan</h1>
+  <p>Pilih menu favorit Anda. Semua dibuat segar setiap hari!</p>
+</section>
+
+<!-- MENU GRID -->
+<section class="menu-section">
+
+  <h2 class="menu-title">Daftar Menu</h2>
+
+  <div class="menu-grid">
+        <div class="menu-card">
+      <img src="1.avif" alt="">
+      <div class="menu-info">
+        <h3>Bakso Kuah Spesial</h3>
+        <p>Bakso daging kenyal dengan kuah gurih dan taburan bawang goreng.</p>
+        <div class="price">Rp 16.000</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="2.jpg" alt="">
+      <div class="menu-info">
+        <h3>Soto Ayam Bening</h3>
+        <p>Soto ayam segar dengan suwiran ayam, bihun, dan perasan jeruk.</p>
+        <div class="price">Rp 15.000</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="3.jpg" alt="">
+      <div class="menu-info">
+        <h3>Spaghetti Bolognese</h3>
+        <p>Pasta lembut dengan saus bolognese daging cincang khas rumahan.</p>
+        <div class="price">Rp 22.000</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="4.jpg" alt="">
+      <div class="menu-info">
+        <h3>Roti Bakar Cokelat Keju</h3>
+        <p>Roti bakar renyah dengan topping cokelat dan keju melimpah.</p>
+        <div class="price">Rp 10.000</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="5.jpeg" alt="">
+      <div class="menu-info">
+        <h3>Es Teh Lemon Segar</h3>
+        <p>Minuman dingin penyegar dengan lemon asli dan gula cair.</p>
+        <div class="price">Rp 8.000</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="6.webp" alt="">
+      <div class="menu-info">
+        <h3>Jus Alpukat Cokelat</h3>
+        <p>Jus alpukat kental premium dengan topping cokelat manis.</p>
+        <div class="price">Rp 12.000</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="7.jpg" alt="">
+      <div class="menu-info">
+        <h3>Nasi Ayam Sambal Matah</h3>
+        <p>Ayam suwir pedas dengan sambal matah segar dan nasi hangat.</p>
+        <div class="price">Rp 18.000</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="8.jpg" alt="">
+      <div class="menu-info">
+        <h3>Mie Goreng Spesial</h3>
+        <p>Mie goreng gurih dengan topping ayam, bakso, dan sayuran.</p>
+        <div class="price">Rp 15.000</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="9.jpg" alt="">
+      <div class="menu-info">
+        <h3>Ayam Geprek Crispy</h3>
+        <p>Ayam tepung renyah dengan sambal level sesuai selera.</p>
+        <div class="price">Rp 17.000</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="10.webp" alt="">
+      <div class="menu-info">
+        <h3>Paket Nasi Telur Balado</h3>
+        <p>Telur balado pedas manis dengan nasi putih pulen.</p>
+        <div class="price">Rp 12.000</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="11.jpg" alt="">
+      <div class="menu-info">
+        <h3>Nasi Goreng Kampung</h3>
+        <p>Nasi goreng khas kampung wangi dengan taburan bawang.</p>
+        <div class="price">Rp 14.000</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="12.webp" alt="">
+      <div class="menu-info">
+        <h3>Sate Ayam Bumbu Kacang</h3>
+        <p>Sate ayam empuk dengan bumbu kacang kental dan lontong.</p>
+        <div class="price">Rp 20.000</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>© 2025 Feroz Food Store  Made with CHATGPT</footer>
+
+</body>
+</html>
